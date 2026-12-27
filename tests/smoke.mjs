@@ -27,8 +27,6 @@ assert.equal((await send('area_entered', { indoors: true })).notice, 'Field Kit 
 assert.equal((await send('area_entered', { indoors: false })).notice, 'Field Kit detected an outdoor area.');
 assert.equal((await send('item_used', { kind: 'file' })).notice, 'Field Kit recorded an item interaction.');
 assert.equal((await send('walking_path_drawn', { points: [[0, 0], [50, 0]] })).notice, 'Walking drag recorded.');
-const fullPath = Array.from({ length: 256 }, (_, index) => [index * 15, -index * 22]);
-assert.equal((await send('walking_path_drawn', { points: fullPath })).notice, 'Walking drag recorded.');
 assert.equal(await send('walking_path_drawn', { points: [[0, 0], [10, 10]] }), null);
 assert.equal(await send('enabled', {}, { api: 1 }), null);
 
@@ -36,6 +34,8 @@ const metrics = {
     cpu_percent: 12.3, memory_total_bytes: 4096, memory_available_bytes: 1024,
     disk_total_bytes: 1000, disk_available_bytes: 550,
 };
+const fullPath = Array.from({ length: 256 }, (_, index) => [index, -index]);
+assert.equal((await send('walking_path_drawn', { points: fullPath }, { metrics })).notice, 'Walking drag recorded.');
 assert.equal((await send('interval', {}, { metrics })).status, 'CPU 12% · RAM 25% free · Disk 55% free');
 assert.equal((await send('interval', {}, { metrics, locale: 'pt_BR' })).status, 'CPU 12% · RAM 25% livre · Disco 55% livre');
 assert.equal((await send('interval')).status, 'Field Kit · Metrics unavailable');

@@ -1,6 +1,6 @@
 # Nooken plugin template
 
-Island Field Kit is an installable example for **Nooken 1.6.0 or later** and plugin API 2. It adds a signal beacon, a small playable robot, wearables, a file viewer, and a command. Two companion ZIPs show how to customize the plugin palette and the game's shared interface. [Download the sample ZIPs](https://github.com/nooken-dev/plugin-template/releases/latest)
+Island Field Kit is an installable example for **Nooken 1.6.0 or later** and plugin API 2. It uses the shared Rust SDK and adds a signal beacon, a small playable robot, wearables, a file viewer, and a command. Two companion ZIPs show how to customize the plugin palette and the game's shared interface. [Download the sample ZIPs](https://github.com/nooken-dev/plugin-template/releases/latest)
 
 ## Try it in Nooken
 
@@ -27,7 +27,7 @@ Placed models and wearables are session displays. Disabling Field Kit clears the
 
 ## Build the ZIPs
 
-Install Python 3.10+ and Rust 1.94+ with Rustup. Run these commands from the checkout.
+Install Python 3.10+ and Rust 1.94+ with Rustup. Configure Git access to `nooken-dev/nooken` so Cargo can fetch the versioned SDK crate. Run these commands from the checkout.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -41,7 +41,7 @@ To exercise the compiled Wasm ABI and all seven events outside Nooken, run `node
 ## Make your own plugin
 
 1. Start with a unique dotted ID and set `min_game_version` to the first Nooken release that supports your features. Keep contribution IDs stable across updates. Remove contributions, events, and permissions you do not need. `plugin.json` goes at the ZIP root. [Field Kit manifest](field-kit/plugin.json) · [Package format](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md#package-format)
-2. Edit the Wasm event handler. `enabled`, `command`, and `file_open` are delivered by the host. Subscribe to the other four in `events`. Each invocation receives JSON in a fresh instance. The guest exports `memory`, `nooken_alloc`, and `nooken_event`. A reply is UTF-8 JSON with its byte offset in the upper 32 bits and byte length in the lower 32 bits. A zero result means no reply. Use the permissions that correspond to your input and output. [Rust guest](guest/src/lib.rs) · [Event and permission reference](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md#webassembly-events)
+2. Implement `Plugin::on_event` and match on the SDK's `Event` enum. Use `contribution_ids!` to match your command and viewer enums to the manifest, or `NoContribution` for an unused category. Return a `Reply` with the effects you need and declare the corresponding subscriptions and permissions. `export_plugin!` supplies the Wasm entry points. [Rust guest](guest/src/lib.rs) · [SDK guide](https://github.com/nooken-dev/nooken/tree/main/sdk/rust)
 3. Replace a generated asset by putting a file at the declared path under `field-kit/`, or edit the generator. Use a self-contained static GLB for props, figurines, and wearables. Export a separate playable GLB with the required animations and optional socket markers. [Asset generator](tools/assets.py) · [Character export guide](https://github.com/nooken-dev/nooken/blob/main/docs/CharacterAnimations.md)
 4. Build and reinstall the ZIP. Include only the manifest, referenced assets, and any license or package readme. The interface recipe has its own ZIP and permission approval. [Build script](build.py) · [Interface recipes](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md#interface-recipes)
 
