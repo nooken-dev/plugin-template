@@ -30,7 +30,7 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 [[package]]
 name = "nooken-plugin-sdk"
 version = "0.2.0"
-source = "git+https://github.com/nooken-dev/nooken.git?tag=plugin-sdk-v0.2.0#ae4af88ab9f335a19abf30c660a8e68683f0a85c"
+source = "git+https://github.com/nooken-dev/plugin-sdk.git?tag=v0.2.0#33e7bb568315d80d08a19a1dea6bb7ca0861235c"
 dependencies = [
  "base64",
  "serde",
