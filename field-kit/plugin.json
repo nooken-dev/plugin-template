@@ -1,9 +1,9 @@
 {
   "id": "example.island-field-kit",
   "name": "Island Field Kit",
-  "version": "1.0.1",
-  "api": 2,
-  "min_game_version": "1.6.0",
+  "version": "1.0.2",
+  "api": 1,
+  "min_game_version": "1.6.1",
   "description": "Place a signal beacon, try a little survey robot, and open field notes from the island.",
   "icon": "assets/beacon.png",
   "wasm": "field_kit.wasm",

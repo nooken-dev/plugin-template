@@ -1,9 +1,9 @@
 {
   "id": "example.island-field-kit-colors",
   "name": "Field Kit Dusk Colors",
-  "version": "1.0.0",
-  "api": 2,
-  "min_game_version": "1.6.0",
+  "version": "1.0.1",
+  "api": 1,
+  "min_game_version": "1.6.1",
   "description": "Switch the Island Field Kit file viewer from sea green to indigo.",
   "permissions": ["theme_overrides"],
   "color_overrides": {

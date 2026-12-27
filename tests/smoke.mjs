@@ -4,11 +4,18 @@ import { readFile } from 'node:fs/promises';
 const file = new URL('../guest/target/wasm32-unknown-unknown/release/field_kit.wasm', import.meta.url);
 const module = await WebAssembly.compile(await readFile(file));
 assert.deepEqual(WebAssembly.Module.imports(module), []);
+const launchApi = 1;
+for (const path of ['field-kit/plugin.json', 'themes/field-kit-colors/plugin.json', 'themes/field-kit-interface/plugin.json']) {
+    const manifest = JSON.parse(await readFile(new URL('../' + path, import.meta.url), 'utf-8'));
+    assert.equal(manifest.api, launchApi, path);
+}
+const local = JSON.parse(await readFile(new URL('../local-extensions/field_kit_demo/manifest.json', import.meta.url), 'utf-8'));
+assert.equal(local.build_api, launchApi);
 
 async function send(event, data = {}, extra = {}) {
     // Nooken instantiates a fresh guest for each invocation.
     const { exports: guest } = await WebAssembly.instantiate(module);
-    const input = Buffer.from(JSON.stringify({ api: 2, event, data, ...extra }));
+    const input = Buffer.from(JSON.stringify({ api: launchApi, event, data, ...extra }));
     const address = guest.nooken_alloc(input.length);
     new Uint8Array(guest.memory.buffer, address, input.length).set(input);
     const packed = BigInt.asUintN(64, guest.nooken_event(address, input.length));
@@ -28,7 +35,7 @@ assert.equal((await send('area_entered', { indoors: false })).notice, 'Field Kit
 assert.equal((await send('item_used', { kind: 'file' })).notice, 'Field Kit recorded an item interaction.');
 assert.equal((await send('walking_path_drawn', { points: [[0, 0], [50, 0]] })).notice, 'Walking drag recorded.');
 assert.equal(await send('walking_path_drawn', { points: [[0, 0], [10, 10]] }), null);
-assert.equal(await send('enabled', {}, { api: 1 }), null);
+assert.equal(await send('enabled', {}, { api: launchApi + 1 }), null);
 
 const metrics = {
     cpu_percent: 12.3, memory_total_bytes: 4096, memory_available_bytes: 1024,
