@@ -1,0 +1,31 @@
+{
+  "id": "example.island-field-kit-interface",
+  "name": "Field Kit Interface",
+  "version": "1.0.0",
+  "api": 2,
+  "min_game_version": "1.6.0",
+  "description": "Give Nooken teal focus rings, a larger caption size, and a leading menu.",
+  "permissions": ["host_theme"],
+  "host_theme": {
+    "colors": {
+      "light": {"button_face": "#EAF7F1", "button_focus": "#007258"},
+      "dark": {"button_face": "#233F37", "button_focus": "#7AE2C2"}
+    },
+    "metrics": {"font_caption": 16, "line_focus": 3},
+    "interface": {
+      "version": 1,
+      "fonts": {"heading": "fonts/Geist-Variable.ttf"},
+      "icons": {"find": "M 7 4 L 13 4 L 16 7 L 16 13 L 13 16 L 7 16 L 4 13 L 4 7 Z M 15 15 L 21 21"},
+      "layout": {
+        "menu": {"navigation": "leading"},
+        "pages": {"build_catalog": {"width": "book_wide_width"}},
+        "hud": {"labels": true},
+        "controls": {"icon_corners": "round"},
+        "window": {"title_alignment": "left"}
+      },
+      "components": {
+        "button": {"radius": "radius_small", "states": {"focus": {"border": "button_focus", "border_width": "line_focus"}}}
+      }
+    }
+  }
+}

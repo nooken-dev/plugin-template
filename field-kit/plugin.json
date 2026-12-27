@@ -1,0 +1,47 @@
+{
+  "id": "example.island-field-kit",
+  "name": "Island Field Kit",
+  "version": "1.0.0",
+  "api": 2,
+  "min_game_version": "1.6.0",
+  "description": "Place a signal beacon, try a little survey robot, and open field notes from the island.",
+  "icon": "assets/beacon.png",
+  "wasm": "field_kit.wasm",
+  "events": ["area_entered", "item_used", "interval", "walking_path_drawn"],
+  "permissions": ["notifications", "hud", "system_metrics", "file_preview", "walking_path", "sound_effects"],
+  "commands": [{"id": "ping", "name": "Test signal", "icon": "assets/beacon.png"}],
+  "models": [{"id": "beacon", "name": "Signal beacon", "asset": "assets/beacon.glb", "icon": "assets/beacon.png"}],
+  "characters": [{"id": "figurine", "name": "Pip figurine", "asset": "assets/pip-static.glb"}],
+  "playable_characters": [{"id": "pip", "name": "Pip the survey bot", "asset": "assets/pip.glb"}],
+  "wearables": [
+    {"id": "left_badge", "name": "Left wrist badge", "asset": "assets/wrist-badge.glb", "socket": "left_wrist"},
+    {"id": "right_badge", "name": "Right wrist badge", "asset": "assets/wrist-badge.glb", "socket": "right_wrist"},
+    {"id": "visor", "name": "Signal visor", "asset": "assets/visor.glb", "socket": "head"}
+  ],
+  "viewers": [{"id": "note", "name": "Read field note", "extensions": ["nooknote"]}],
+  "colors": {
+    "light": {"paper": "#F2FBF6", "white": "#FFFFFF", "ink": "#123C31", "soft": "#365E52"},
+    "dark": {"paper": "#112E29", "white": "#1B3E36", "ink": "#E4FFF4", "soft": "#B7DDD0"}
+  },
+  "translations": {
+    "pt_BR": {
+      "Island Field Kit": "Kit de campo da ilha",
+      "Place a signal beacon, try a little survey robot, and open field notes from the island.": "Coloque um farol, experimente um robô explorador e abra notas de campo na ilha.",
+      "Test signal": "Testar sinal",
+      "Signal beacon": "Farol de sinalização",
+      "Pip figurine": "Miniatura do Pip",
+      "Pip the survey bot": "Pip, o robô explorador",
+      "Left wrist badge": "Distintivo do pulso esquerdo",
+      "Right wrist badge": "Distintivo do pulso direito",
+      "Signal visor": "Viseira de sinalização",
+      "Read field note": "Ler nota de campo",
+      "Field Kit is ready.": "Kit de campo pronto.",
+      "Signal received.": "Sinal recebido.",
+      "Field Kit detected an indoor area.": "O kit de campo detectou uma área interna.",
+      "Field Kit detected an outdoor area.": "O kit de campo detectou uma área externa.",
+      "Field Kit recorded an item interaction.": "O kit de campo registrou o uso de um item.",
+      "Walking drag recorded.": "Trajeto a pé registrado.",
+      "Field Kit · Metrics unavailable": "Kit de campo · Métricas indisponíveis"
+    }
+  }
+}
