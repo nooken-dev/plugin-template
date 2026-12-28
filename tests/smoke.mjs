@@ -50,7 +50,7 @@ assert.equal((await send('interval')).status, 'Field Kit · Metrics unavailable'
 const note = await readFile(new URL('../field-note.nooknote', import.meta.url));
 const fileData = { viewer: 'note', filename: 'field-note.nooknote', extension: 'nooknote', size: note.length };
 const preview = (await send('file_open', { ...fileData, base64: note.toString('base64') }, { locale: 'pt_BR' })).preview;
-assert.deepEqual(preview, { title: 'Nota de campo', text: note.toString('utf-8') });
+assert.deepEqual(preview, { title: 'Nota de campo', text: note.toString('utf-8').replaceAll('\r\n', '\n') });
 const longNote = Buffer.alloc(8192, 'a');
 const truncated = await send('file_open', { ...fileData, base64: longNote.toString('base64'), truncated: true });
 assert.equal(truncated.preview.text, 'a'.repeat(192) + '\n\n[…]');
