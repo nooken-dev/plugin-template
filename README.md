@@ -1,6 +1,6 @@
 # Nooken plugin template
 
-Island Field Kit is an installable example for the **Nooken Plugin API** on **Nooken 1.6.3 or later**. It uses the shared Rust SDK and adds a signal beacon, a small playable robot, wearables, a file viewer, and a command. Two companion ZIPs show how to customize the plugin palette and the game's shared interface. [Download the sample ZIPs](https://github.com/nooken-dev/plugin-template/releases/latest)
+Island Field Kit is an installable example for the **Nooken Plugin API** on **Nooken 0.1.0-beta or later**. It uses the shared Rust SDK and adds a signal beacon, a small playable robot, wearables, a file viewer, and a command. Two companion ZIPs show how to customize the plugin palette and the game's shared interface. [Download the sample ZIPs](https://github.com/nooken-dev/plugin-template/releases/latest)
 
 ## Try it in Nooken
 
