@@ -1,9 +1,9 @@
 {
   "id": "example.island-field-kit-interface",
   "name": "Field Kit Interface",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "api": 1,
-  "min_game_version": "1.6.3",
+  "min_game_version": "0.1.0-beta",
   "description": "Give Nooken teal focus rings, a larger caption size, and a leading menu.",
   "host_theme": {
     "colors": {
