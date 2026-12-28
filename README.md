@@ -1,6 +1,6 @@
 # Nooken plugin template
 
-Island Field Kit is an installable example for the **Nooken Plugin API** on **Nooken 1.6.1 or later**. It uses the shared Rust SDK and adds a signal beacon, a small playable robot, wearables, a file viewer, and a command. Two companion ZIPs show how to customize the plugin palette and the game's shared interface. [Download the sample ZIPs](https://github.com/nooken-dev/plugin-template/releases/latest)
+Island Field Kit is an installable example for the **Nooken Plugin API** on **Nooken 1.6.3 or later**. It uses the shared Rust SDK and adds a signal beacon, a small playable robot, wearables, a file viewer, and a command. Two companion ZIPs show how to customize the plugin palette and the game's shared interface. [Download the sample ZIPs](https://github.com/nooken-dev/plugin-template/releases/latest)
 
 ## Try it in Nooken
 
@@ -8,7 +8,7 @@ Open **Settings → Integrations → Plugins → Install from ZIP…**, choose `
 
 | Try this | What it exercises |
 | --- | --- |
-| Enable the plugin and choose **Run** beside **Test signal** | The `enabled` and `command` events, permissioned notifications, and the built-in `star_chime` sound. |
+| Enable the plugin and choose **Run** beside **Test signal** | The `enabled` and `command` events, notifications, and the built-in `star_chime` sound. |
 | Choose **Place nearby** beside **Signal beacon** and **Pip figurine** | A static GLB model and a static character. |
 | Choose **Preview** beside **Pip the survey bot**, then **Play as character**. Walk, run, sit down, and use the phone while seated. | A playable GLB with all 26 required clips, five optional seated loops, and attachment markers. Use the same picker to return to Kitt. |
 | Choose **Wear** beside either wrist badge or the visor | The `left_wrist`, `right_wrist`, and `head` sockets. |
@@ -22,12 +22,12 @@ Placed models and wearables are session displays. Disabling Field Kit clears the
 
 ### Companion themes
 
-- **Field Kit Dusk Colors** needs `theme_overrides`. Enable it alongside Field Kit and reopen the note to see the indigo palette in both appearances. It targets `example.island-field-kit` by ID. [Palette manifest](themes/field-kit-colors/plugin.json)
-- **Field Kit Interface** needs `host_theme`. Enable it, then open Settings and move keyboard focus across a button. It gives shared controls teal focus rings and larger captions. The recipe also sets a heading font, the Find icon, menu and HUD layout, and button geometry. [Interface manifest](themes/field-kit-interface/plugin.json) · [Geist font license](themes/field-kit-interface/LICENSE.txt)
+- **Field Kit Dusk Colors** changes Field Kit’s palette. Enable it alongside Field Kit and reopen the note to see the indigo palette in both appearances. It targets `example.island-field-kit` by ID. [Palette manifest](themes/field-kit-colors/plugin.json)
+- **Field Kit Interface** changes shared controls. Enable it, then open Settings and move keyboard focus across a button. It gives shared controls teal focus rings and larger captions. The recipe also sets a heading font, the Find icon, menu and HUD layout, and button geometry. [Interface manifest](themes/field-kit-interface/plugin.json) · [Geist font license](themes/field-kit-interface/LICENSE.txt)
 
 ## Build the ZIPs
 
-Install Python 3.10+ and Rust 1.94+ with Rustup. Configure Git access to `nooken-dev/plugin-sdk` so Cargo can fetch the versioned SDK crate. Run these commands from the checkout.
+Install Python 3.10+ and Rust 1.94+ with Rustup. Cargo fetches the [`nooken` SDK](https://crates.io/crates/nooken) from crates.io. Run these commands from the checkout.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -41,9 +41,9 @@ To exercise the compiled Wasm ABI and all seven events outside Nooken, run `node
 ## Make your own plugin
 
 1. Start with a unique dotted ID, set `api` to `1`, and set `min_game_version` to the first Nooken release that supports your features. Keep contribution IDs stable across updates. Remove contributions, events, and permissions you do not need. `plugin.json` goes at the ZIP root. [Field Kit manifest](field-kit/plugin.json) · [Package format](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md#package-format)
-2. Implement `Plugin::on_event` and match on the SDK's `Event` enum. Use `contribution_ids!` to match your command and viewer enums to the manifest, or `NoContribution` for an unused category. Return a `Reply` with the effects you need and declare the corresponding subscriptions and permissions. `export_plugin!` supplies the Wasm entry points. [Rust guest](guest/src/lib.rs) · [SDK guide](https://github.com/nooken-dev/plugin-sdk)
+2. Implement `Plugin::on_event` and match on the SDK's `Event` enum. Use `contribution_ids!` to match your command and viewer enums to the manifest, or `NoContribution` for an unused category. Return a `Reply` with the effects you need and declare the events you subscribe to. Request permissions if the plugin reads system metrics or file previews. `export_plugin!` supplies the Wasm entry points. [Rust guest](guest/src/lib.rs) · [SDK guide](https://github.com/nooken-dev/nooken/tree/main/sdk/rust)
 3. Replace a generated asset by putting a file at the declared path under `field-kit/`, or edit the generator. Use a self-contained static GLB for props, figurines, and wearables. Export a separate playable GLB with the required animations and optional socket markers. [Asset generator](tools/assets.py) · [Character export guide](https://github.com/nooken-dev/nooken/blob/main/docs/CharacterAnimations.md)
-4. Build and reinstall the ZIP. Include only the manifest, referenced assets, and any license or package readme. The interface recipe has its own ZIP and permission approval. [Build script](build.py) · [Interface recipes](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md#interface-recipes)
+4. Build and reinstall the ZIP. Include only the manifest, referenced assets, and any license or package readme. Enable the interface recipe from its own ZIP. [Build script](build.py) · [Interface recipes](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md#interface-recipes)
 
 ## Trusted Godot extension
 
