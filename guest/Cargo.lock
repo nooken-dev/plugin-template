@@ -10,9 +10,9 @@ checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
 name = "field_kit"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
- "nooken-plugin-sdk",
+ "nooken",
 ]
 
 [[package]]
@@ -28,9 +28,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
-name = "nooken-plugin-sdk"
-version = "0.2.0"
-source = "git+https://github.com/nooken-dev/plugin-sdk.git?tag=v0.2.0#33e7bb568315d80d08a19a1dea6bb7ca0861235c"
+name = "nooken"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cb671038ce52b46670b29e8e9c9232784753a22ebff59d41a48fab658be78f91"
 dependencies = [
  "base64",
  "serde",
