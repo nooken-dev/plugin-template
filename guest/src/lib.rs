@@ -1,6 +1,6 @@
-//! Island Field Kit shows every event exposed by the Nooken SDK.
+//! Island Field Kit shows the Nooken SDK events used by a standalone Wasm plugin.
 
-use nooken_plugin_sdk::{Area, Event, FileOpen, Input, Metrics, Plugin, Preview, Reply, SoundEffect, contribution_ids, export_plugin};
+use nooken::{Area, Event, FileOpen, Input, Metrics, Plugin, Preview, Reply, SoundEffect, contribution_ids, export_plugin};
 
 /// File previews show a short prefix to keep the work bounded.
 const PREVIEW_BYTES: usize = 192;
@@ -40,7 +40,7 @@ impl Plugin for FieldKit {
                 Area::Outdoor => "Field Kit detected an outdoor area.",
             }),
             Event::ItemUsed { kind } if !kind.is_empty() => reply.notice("Field Kit recorded an item interaction."),
-            Event::ItemUsed { .. } => return None,
+            Event::ItemUsed { .. } | Event::LocalResponse { .. } => return None,
             Event::Interval => reply.status(metrics_line(input.metrics.unwrap_or_default(), portuguese)),
             Event::WalkingPathDrawn(path) => {
                 let (start, end) = path.endpoints()?;

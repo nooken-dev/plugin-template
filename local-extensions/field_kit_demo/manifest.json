@@ -1,11 +1,10 @@
 {
   "id": "local.field_kit_demo",
   "name": "Field Kit Source Demo",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "build_api": 1,
   "min_game_version": "1.6.1",
   "description": "Log the extension lifecycle and report walking drags in the local game log.",
   "badge": "build",
-  "permissions": ["walking_path"],
   "access": ["Runs as trusted Godot code in the game process."]
 }
